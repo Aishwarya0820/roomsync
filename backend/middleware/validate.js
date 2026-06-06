@@ -1,0 +1,29 @@
+//Yeh middleware request aane se pehle check karega
+//Agar data galat hai → request yahin stop
+//Agar sahi hai → next() se aage controller me jayega
+
+const validateSignup = (req, res, next) => {
+  const { name, email, password } = req.body;
+
+  if (!name || !email || !password) {
+    return res.status(400).json({ message: "All fields are required" });
+  }
+
+  if (password.length < 6) {
+    return res.status(400).json({ message: "Password must be at least 6 characters" });
+  }
+
+  next();
+};
+
+const validateLogin = (req, res, next) => {
+  const { email, password } = req.body;
+
+  if (!email || !password) {
+    return res.status(400).json({ message: "Email and password required" });
+  }
+
+  next();
+};
+
+module.exports = { validateSignup, validateLogin };
